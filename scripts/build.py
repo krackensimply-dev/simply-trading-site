@@ -5,7 +5,7 @@ WHOP='https://whop.com/simply-trading-b0/membersplus/'
 FREE='https://whop.com/simply-trading-b0/products/visitor-ea/'
 STORE='https://whop.com/simply-trading-b0/'
 REVIEWS=STORE+'reviews/'
-V='14'
+V='15'
 
 def button(label,href,kind='',extra=''):
  return f'<a class="button {kind}" href="{href}" {extra}>{label}<span aria-hidden="true">↗</span></a>'
@@ -14,7 +14,7 @@ def header():
  return f'''<div class="masthead"><header><a class="brand" href="/" aria-label="Simply Trading home"><img src="/assets/logo.png" alt="Simply Trading" width="879" height="251"></a><nav aria-label="Main navigation"><a href="/start/">Start free</a><a href="/members/">Members+</a><a href="/#academy">Academy</a><a href="/bootcamp/">Bootcamp</a><a href="/#community">Our community</a></nav>{button('Start learning','/start/','small-button')}<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu <span aria-hidden="true">+</span></button></header><nav id="mobile-nav" aria-label="Mobile navigation" hidden><a href="/start/">Free course & trial</a><a href="/members/">Members+</a><a href="/#academy">Academy</a><a href="/bootcamp/">Bootcamp</a><a href="/#community">Our community</a><a href="{STORE}">Member sign in</a></nav></div>'''
 
 def footer():
- return f'''<footer><div class="footer-top"><div><a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Simply Trading" width="879" height="251" loading="lazy"></a><p>React. Don’t predict.</p></div><div class="footer-links"><a href="/bootcamp/">Bootcamp</a><a href="/start/">Free course</a><a href="/members/">Members+</a><a href="{STORE}">Whop / Member access</a><a href="https://www.tiktok.com/@jagtrades.st" target="_blank" rel="noopener">Jag on TikTok ↗</a><a href="https://x.com/SimplyTradingCo" target="_blank" rel="noopener">Simply Trading on X ↗</a><a href="https://www.instagram.com/simplytrading.co/" target="_blank" rel="noopener">Instagram ↗</a><a href="mailto:bentelle.st@gmail.com">Contact</a></div></div><p class="disclosure">Education and market commentary only. Options trading involves substantial risk, including loss of capital. Nothing here is individualized investment advice. No profits or results are guaranteed. Member reviews describe individual experiences, not typical trading outcomes.</p><div class="copyright"><span>© 2026 Simply Trading</span><a href="/privacy/">Privacy & disclosures</a></div></footer>'''
+ return f'''<footer><div class="footer-top"><div><a class="footer-brand" href="/"><img src="/assets/logo.png" alt="Simply Trading" width="879" height="251" loading="lazy"></a><p>React. Don’t predict.</p></div><div class="footer-links"><a href="/bootcamp/">Bootcamp</a><a href="/start/">Free course</a><a href="/members/">Members+</a><a href="{STORE}">Whop / Member access</a><a href="https://www.tiktok.com/@jagtrades_st" target="_blank" rel="noopener">Jag on TikTok ↗</a><a href="https://x.com/JagTrades_ST" target="_blank" rel="noopener">Jag on X ↗</a><a href="https://www.instagram.com/jag_trades_/" target="_blank" rel="noopener">Jag on Instagram ↗</a><a href="mailto:bentelle.st@gmail.com">Contact</a></div></div><p class="disclosure">Education and market commentary only. Options trading involves substantial risk, including loss of capital. Nothing here is individualized investment advice. No profits or results are guaranteed. Member reviews describe individual experiences, not typical trading outcomes.</p><div class="copyright"><span>© 2026 Simply Trading</span><a href="/privacy/">Privacy & disclosures</a></div></footer>'''
 
 def shell(title,body,source='website',paid=False):
  description='Learn options fundamentals with Simply Trading. Complete the free onboarding course to access a one-week Members+ trial. React, don’t predict.'
@@ -123,3 +123,61 @@ bootcamp_faq=[('Is enrollment open?','Not yet. The program is in development. Da
 bcfaq='<section class="section faq-section"><div><p class="eyebrow">BEFORE YOU INQUIRE</p><h2>A clear picture.<br>No guesswork.</h2></div><div class="faq">'+''.join('<details><summary>'+q+'<span aria-hidden="true">+</span></summary><p>'+a+'</p></details>' for q,a in bootcamp_faq)+'</div></section>'
 bootcamp=f'''<section class="hero landing bootcamp-hero"><div class="hero-copy"><p class="eyebrow">SIMPLY TRADING BOOTCAMP / IN DEVELOPMENT</p><h1>Learn the process.<br><em>Work through it<br>together.</em></h1><p class="lead">A planned small-group program built around ten guided sessions over one month. Bring your questions. Practice the thinking behind the trade.</p><div class="hero-actions">{button('Ask about the bootcamp','#interest','','data-track="bootcamp_interest_click"')}<a class="textlink" href="#curriculum">Explore the session outline ↓</a></div><p class="hero-note">Enrollment is not open yet. Dates and tuition will be announced before booking begins.</p></div><aside class="bootcamp-notebook"><div class="ticket-top"><span>SIMPLY TRADING</span><span>THE BOOTCAMP</span></div><div class="notebook-title"><strong>10<span>sessions</span></strong><strong>01<span>month</span></strong></div><div class="notebook-line"><span>01</span><p><strong>Understand the concept.</strong>Learn what matters—and why.</p></div><div class="notebook-line"><span>02</span><p><strong>Work through an example.</strong>Make the reasoning visible.</p></div><div class="notebook-line"><span>03</span><p><strong>Discuss your approach.</strong>Ask, practice and reflect.</p></div><p class="notebook-note">SMALL GROUP. SHARED QUESTIONS. YOUR OWN PROCESS.</p></aside></section><section class="section bootcamp-fit"><div><p class="eyebrow">A MORE GUIDED WAY TO LEARN</p><h2>From knowing the terms<br>to explaining your decisions.</h2><p>The Academy gives you material to study. Bootcamp is designed to create space to work through that material with instruction, discussion and practical exercises.</p></div><div class="fit-list"><h3>This format may suit you if…</h3><ul class="checks"><li>You want a structured learning schedule.</li><li>You understand some concepts but struggle to connect them.</li><li>You want to ask questions and explain your reasoning.</li><li>You are willing to practice and review between sessions.</li></ul><p class="small">The focus is education and decision-making. There is no required live trading or promise of returns.</p></div></section><section class="section bootcamp-curriculum" id="curriculum"><div class="section-heading"><div><p class="eyebrow">THE PROPOSED LEARNING JOURNEY</p><h2>One month.<br><em>A connected process.</em></h2></div><p>A working ten-session outline based on our Academy topics. The final syllabus and schedule will be confirmed before enrollment.</p></div><div class="week-list">{week_html}</div></section><section class="section bootcamp-comparison"><p class="eyebrow">WHERE BOOTCAMP FITS</p><h2>Choose how you want to learn.</h2><div class="bootcamp-options"><article><span>SELF-PACED</span><h3>Academy + Members+</h3><p>Explore the existing 15-course library alongside ongoing community preparation, discussion and recaps.</p><a class="textlink" href="/members/">Explore Members+ ↗</a></article><article><span>GUIDED / IN DEVELOPMENT</span><h3>Simply Trading Bootcamp</h3><p>A separate, month-long small-group program centered on guided learning, questions and practice.</p><a class="textlink" href="#interest">Ask about the program ↗</a></article></div></section>{bcfaq}<section class="section bootcamp-interest" id="interest"><div><p class="eyebrow">LET’S START WITH YOUR QUESTIONS</p><h2>Interested?<br><em>Tell us where you are.</em></h2><p>Prepare a short email to the Simply Trading team. Share what you want to learn and ask about the planned program.</p><p class="small">This is an inquiry, not an application, seat reservation or newsletter signup. We are not collecting payment.</p><a class="textlink inquiry-address" href="mailto:bentelle.st@gmail.com?subject=Simply%20Trading%20Bootcamp%20inquiry">bentelle.st@gmail.com ↗</a></div><div class="inquiry-panel"><form id="bootcamp-inquiry" hidden><label for="inquiry-name">Your name</label><input id="inquiry-name" name="name" autocomplete="name" maxlength="80" required><label for="inquiry-experience">Where are you in your learning?</label><select id="inquiry-experience" name="experience" required><option value="">Choose one</option><option>New to options</option><option>Learning the basics</option><option>Working on a consistent process</option><option>Current Simply Trading member</option></select><label for="inquiry-goal">What would you like help understanding?</label><textarea id="inquiry-goal" name="goal" rows="4" maxlength="800" placeholder="For example: connecting risk, position size and trade planning." required></textarea><p class="small" id="inquiry-help">Your answers stay on this page until you choose to send them through your email app. Please leave out sensitive financial details.</p><button class="button" type="submit" aria-describedby="inquiry-help">Prepare my inquiry <span aria-hidden="true">↗</span></button></form><div id="inquiry-preview" hidden><h3>Your email is ready to review.</h3><label for="inquiry-message">Message</label><textarea id="inquiry-message" rows="9" readonly></textarea><div class="hero-actions"><a class="button" id="inquiry-send" href="mailto:bentelle.st@gmail.com">Open email app ↗</a><button class="inquiry-copy" id="inquiry-copy" type="button">Copy message</button></div><p class="small">Nothing has been sent. Review the draft in your email app and press Send. If no app opens, copy the message and email the address shown here.</p></div><p id="inquiry-status" class="small" role="status" aria-live="polite"></p><noscript><p>Email <a class="textlink" href="mailto:bentelle.st@gmail.com?subject=Simply%20Trading%20Bootcamp%20inquiry">bentelle.st@gmail.com</a> with your name, experience and what you would like to learn.</p></noscript></div></section>'''
 write('bootcamp','Simply Trading Bootcamp — 10 guided sessions over one month',bootcamp,'bootcamp')
+
+# Public link hub for social bios. Compact chrome, no reviews, no sticky CTA, no prices or promo codes.
+TIKTOK = "https://www.tiktok.com/@jagtrades_st"
+INSTAGRAM = "https://www.instagram.com/jag_trades_/"
+X_PROFILE = "https://x.com/JagTrades_ST"
+UTM = "utm_source=linkhub&utm_medium=bio"
+links_start = f"https://simplytrading.info/start/?{UTM}"
+links_members = f"{STORE}?{UTM}"
+links_visitor = f"{FREE}?{UTM}"
+links_home = f"https://simplytrading.info/?{UTM}"
+links_body = (
+    f'<section class="linkhub">'
+    f'<a class="linkhub-brand" href="{links_home}" aria-label="Simply Trading home">'
+    f'<img src="/assets/logo.png" alt="Simply Trading" width="879" height="251"></a>'
+    f'<p class="linkhub-tagline">React, don\u2019t predict.</p>'
+    f'<nav class="linkhub-links" aria-label="Simply Trading links">'
+    f'<a class="button" href="{links_start}">Free Options Foundations course + one-week trial'
+    f'<span aria-hidden="true">\u2197</span></a>'
+    f'<a class="button outline" href="{links_members}">Members+'
+    f'<span aria-hidden="true">\u2197</span></a>'
+    f'<a class="button outline" href="{links_visitor}">Free Discord / visitor access'
+    f'<span aria-hidden="true">\u2197</span></a>'
+    f'</nav>'
+    f'<nav class="linkhub-socials" aria-label="Social profiles">'
+    f'<a href="{TIKTOK}" target="_blank" rel="noopener">TikTok</a>'
+    f'<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>'
+    f'<a href="{X_PROFILE}" target="_blank" rel="noopener">X</a>'
+    f'</nav></section>'
+)
+links_title = "Official links"
+links_description = (
+    "Official links for Simply Trading. Start the free Options Foundations course "
+    "and one-week trial, explore Members+, or find us on TikTok, Instagram and X. "
+    "React, don\u2019t predict."
+)
+links_html = (
+    '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+    '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    '<meta name="theme-color" content="#090d0b">'
+    f'<meta name="description" content="{links_description}">'
+    f'<meta property="og:title" content="{links_title} | Simply Trading">'
+    f'<meta property="og:description" content="{links_description}">'
+    '<meta property="og:type" content="website">'
+    f'<title>{links_title} | Simply Trading</title>'
+    '<link rel="icon" type="image/png" href="/images/favicon.png?v=st-logo-20261015">'
+    '<link rel="apple-touch-icon" href="/images/favicon.png?v=st-logo-20261015">'
+    f'<link rel="stylesheet" href="/styles.css?v={V}">'
+    '</head><body class="linkhub-page" data-source="linkhub">'
+    '<a class="skip" href="#main">Skip to content</a>'
+    f'<main id="main">{links_body}</main>'
+    '<footer class="linkhub-foot">'
+    '<p class="disclosure">Options and 0DTE trading involve substantial risk, including loss of capital. Educational content only. Nothing here is financial advice.</p>'
+    '<div class="copyright"><span>\u00a9 2026 Simply Trading</span>'
+    '<a href="/privacy/">Privacy & disclosures</a></div>'
+    '</footer></body></html>'
+)
+(root / "links").mkdir(parents=True, exist_ok=True)
+(root / "links" / "index.html").write_text(links_html)
